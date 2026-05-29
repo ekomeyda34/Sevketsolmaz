@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şevket Solmaz | El Yapımı Premium Deri Cüzdan Atölyesi</title>
+    <style>
+        /* Genel Stil Kuralları */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fdfcf9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigasyon / Menü */
+        nav {
+            background-color: #23170e;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid #8c6239;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            color: #f4eae1;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #dcd1c4;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #fff;
+        }
+
+        /* Hero / Karşılama Alanı */
+        .hero {
+            background: linear-gradient(rgba(35, 23, 14, 0.75), rgba(35, 23, 14, 0.75)), url('https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&q=80&w=1200') no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            color: #f4eae1;
+        }
+
+        /* Ana Çağrı Butonları */
+        .cta-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 32px;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .btn-call {
+            background-color: #8c6239;
+            color: #fff;
+        }
+
+        .btn-call:hover {
+            background-color: #a67445;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: #fff;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #20ba5a;
+            transform: translateY(-2px);
+        }
+
+        /* Özel Tasarım Bölümü */
+        .custom-design {
+            background-color: #f4eae1;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 1px solid #e1dacb;
+            border-bottom: 1px solid #e1dacb;
+        }
+
+        .custom-design h2 {
+            font-size: 28px;
+            color: #23170e;
+            margin-bottom: 15px;
+        }
+
+        .custom-design p {
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto 25px auto;
+            color: #555;
+        }
+
+        /* İletişim & Harita Bölümü */
+        .contact-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            display: block;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 30px;
+            color: #23170e;
+            margin-bottom: 40px;
+        }
+
+        /* İletişim Izgarası (Grid taklidi/Block düzeni) */
+        .contact-grid {
+            display: block;
+            width: 100%;
+        }
+
+        .contact-box {
+            width: 48%;
+            float: left;
+            margin-right: 4%;
+            background: #fff;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .map-box {
+            width: 48%;
+            float: left;
+            background: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        /* Temizleme klonu */
+        .clear {
+            clear: both;
+        }
+
+        .contact-info-item {
+            margin-bottom: 20px;
+        }
+
+        .contact-info-item h4 {
+            color: #8c6239;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .contact-info-item p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* Sabit Hızlı Alt Bar (Mobil için) */
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #fff;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.15);
+            display: flex;
+            z-index: 9999;
+        }
+
+        .sticky-bar a {
+            flex: 1;
+            text-align: center;
+            padding: 16px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #fff;
+            font-size: 16px;
+        }
+
+        .s-call { background-color: #8c6239; }
+        .s-whatsapp { background-color: #25D366; }
+
+        /* Footer */
+        footer {
+            background-color: #170f09;
+            color: #a6988c;
+            text-align: center;
+            padding: 40px 20px 100px 20px;
+            font-size: 14px;
+        }
+
+        /* Mobil Ekran Uyumları */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; text-align: center; }
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 16px; }
+            .contact-box, .map-box { width: 100%; float: none; margin-right: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Şevket Solmaz</div>
+        <ul>
+            <li><a href="#anasayfa">Ana Sayfa</a></li>
+            <li><a href="#ozeltasarim">Özel Tasarım</a></li>
+            <li><a href="#iletisim">İletişim & Konum</a></li>
+        </ul>
+    </nav>
+
+    <section id="anasayfa" class="hero">
+        <h1>Şevket Solmaz Deri Tasarım</h1>
+        <p>Geleneksel yöntemlerle, el emeği dikişlerle işlenen %100 hakiki deri cüzdan modelleri. Kalite ve zarafeti cebinizde taşıyın.</p>
+        
+        <div class="cta-group">
+            <a href="tel:+905459734949" class="btn btn-call">Bizi Arayın</a>
+            <a href="https://wa.me/905459734949?text=Merhaba%20Şevket%20Bey,%20deri%20cüzdan%20modelleriniz%20hakkında%20bilgi%20alabilir%20miyim?" target="_blank" class="btn btn-whatsapp">WhatsApp Sipariş</a>
+        </div>
+    </section>
+
+    <section id="ozeltasarim" class="custom-design">
+        <h2>Özel Tasarımlar İçin Bizimle İletişime Geçin</h2>
+        <p>Aklınızdaki cüzdan modelini, istediğiniz deri rengini, cep sayısını veya üzerine işlenmesini istediğiniz isim/baş harf detaylarını bize iletin, tamamen size özel üretelim.</p>
+        <a href="https://wa.me/905459734949?text=Merhaba,%20özel%20tasarım%20bir%20deri%20cüzdan%20yaptırmak%20istiyorum." target="_blank" class="btn btn-whatsapp" style="box-shadow: none;">Özel Sipariş Detaylarını Konuşalım</a>
+    </section>
+
+    <section id="iletisim" class="contact-section">
+        <h2>İletişim & Atölye Konumu</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-box">
+                <div class="contact-info-item">
+                    <h4>Atölye Adresi</h4>
+                    <p>Maslak, Şişli/İstanbul (Detaylı adres ve randevu için lütfen arayınız)</p>
+                </div>
+                <div class="contact-info-item">
+                    <h4>Telefon Numarası</h4>
+                    <p><a href="tel:+905459734949" style="color: #333; text-decoration: none; font-weight: bold;">+90 545 973 49 49</a></p>
+                </div>
+                <div class="contact-info-item">
+                    <h4>Çalışma Saatleri</h4>
+                    <p>Pazartesi - Cumartesi: 09:00 - 19:00</p>
+                </div>
+                <div class="contact-info-item" style="margin-bottom: 0;">
+                    <h4>Hızlı İletişim</h4>
+                    <p>Sorularınız veya özel atölye siparişleriniz için WhatsApp üzerinden 7/24 mesaj bırakabilirsiniz.</p>
+                </div>
+            </div>
+
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12023.272370779836!2d29.011707!3d41.112108!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab5c165aa88c1%3A0x6b4fb6c6cc815dcb!2sMaslak%2C%20Sarıyer%2Fİstanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" 
+                        width="100%" height="280" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            
+            <div class="clear"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Şevket Solmaz Premium Leather Crafts. Tüm Hakları Saklıdır.</p>
+        <p style="margin-top: 8px; font-size: 12px; opacity: 0.6;">%100 Hakiki Deri & Geleneksel Çift İğne El Dikişi</p>
+    </footer>
+
+    <div class="sticky-bar">
+        <a href="tel:+905459734949" class="s-call">Hemen Ara</a>
+        <a href="https://wa.me/905459734949?text=Merhaba%20Şevket%20Bey,%20özel%20tasarım%20cüzdanlar%20için%20bilgi%20almak%20istiyorum." target="_blank" class="s-whatsapp">WhatsApp</a>
+    </div>
+
+</body>
+</html>
